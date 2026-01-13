@@ -22,3 +22,16 @@ body{
     height: 55px;
 }
 
+.buttons{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.digit, .operator, #clear{
+    width:30px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
