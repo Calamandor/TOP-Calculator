@@ -26,6 +26,7 @@ body{
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
+    gap:4px;
 }
 
 .digit, .operator, #clear{
