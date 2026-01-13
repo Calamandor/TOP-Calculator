@@ -33,6 +33,7 @@ const display = document.querySelector(".display");
 const clear = document.querySelector("#clear");
 const numbersContainer = document.querySelector(".numbers");
 const numberButtons = numbersContainer.querySelectorAll(".digit");
+const operators = document.querySelectorAll(".operators .operator");
 
 let number1;
 const numberPressed = function (event) {
