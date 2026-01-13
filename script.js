@@ -28,3 +28,12 @@ const operate = function (operator, number1, number2){
         return divide(number1, number2);
     }
 }
+
+const display = document.querySelector(".display");
+const clear = document.querySelector("#clear");
+
+const clearDisplay = function () {
+    display.textContent = "";
+}
+
+clear.addEventListener("click", clearDisplay);
