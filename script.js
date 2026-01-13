@@ -31,9 +31,24 @@ const operate = function (operator, number1, number2){
 
 const display = document.querySelector(".display");
 const clear = document.querySelector("#clear");
+const numbersContainer = document.querySelector(".numbers");
+const numberButtons = numbersContainer.querySelectorAll(".digit");
+
+let number1;
+const numberPressed = function (event) {
+    return event.target.textContent;
+} 
+
+function setNumber1(event) {
+    let buttonValue = numberPressed(event);
+    number1 = buttonValue;
+    display.textContent += number1;
+}
 
 const clearDisplay = function () {
     display.textContent = "";
 }
 
 clear.addEventListener("click", clearDisplay);
+
+numberButtons.forEach(button => button.addEventListener("click", setNumber1))
