@@ -35,3 +35,9 @@ body{
     align-items: center;
     justify-content: center;
 }
+
+.numbers{
+    width:90px;
+    display: flex;
+    flex-wrap: wrap-reverse;
+}
