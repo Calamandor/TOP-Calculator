@@ -34,7 +34,7 @@ const clear = document.querySelector("#clear");
 const numbersContainer = document.querySelector(".numbers");
 const numberButtons = numbersContainer.querySelectorAll(".digit");
 const operators = document.querySelectorAll(".operators .operator");
-const equalOperator = document.querySelector(".operator #equal");
+const equalOperator = document.querySelector("#equal");
 let resultDisplayed = false;
 
 let number1;
@@ -59,3 +59,14 @@ numberButtons.forEach(button => button.addEventListener("click", setNumber1))
 operators.forEach(operator => operator.addEventListener("click", (e)=>{
     display.textContent += e.target.textContent;
 }));
+
+equalOperator.addEventListener("click", (e)=>{
+    const operators = "+-*/";
+    let expression = display.textContent.split("");
+    let operator = expression.filter(operator => operators.includes(operator));
+    let numbers = expression.filter(num => !operators.includes(num)).map(num => parseInt(num));
+
+    let result = operate(operator, numbers[0], numbers[1]);
+
+    display.textContent = result;
+});
