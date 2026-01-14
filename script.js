@@ -55,3 +55,7 @@ const clearDisplay = function () {
 clear.addEventListener("click", clearDisplay);
 
 numberButtons.forEach(button => button.addEventListener("click", setNumber1))
+
+operators.forEach(operator => operator.addEventListener("click", (e)=>{
+    display.textContent += e.target.textContent;
+}));
