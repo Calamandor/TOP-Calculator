@@ -36,37 +36,52 @@ const numberButtons = numbersContainer.querySelectorAll(".digit");
 const operators = document.querySelectorAll(".operators .operator");
 const equalOperator = document.querySelector("#equal");
 let resultDisplayed = false;
+let input_buffer = 0.0;
+let previous_value = 0.0;
+let current_value = 0.0;
+let given_operator = "";
 
-let number1;
 const numberPressed = function (event) {
     return event.target.textContent;
 } 
 
-function setNumber1(event) {
-    let buttonValue = numberPressed(event);
-    number1 = buttonValue;
-    display.textContent += number1;
-}
-
 const clearDisplay = function () {
     display.textContent = "";
+    resultDisplayed = false;
 }
 
 clear.addEventListener("click", clearDisplay);
 
-numberButtons.forEach(button => button.addEventListener("click", setNumber1))
+numberButtons.forEach(button => button.addEventListener("click", (e) => {
+    display.textContent += numberPressed(e);
+    input_buffer = parseFloat(display.textContent);
+    console.log(input_buffer);
 
-operators.forEach(operator => operator.addEventListener("click", (e)=>{
-    display.textContent += e.target.textContent;
+    if (previous_value !== 0.0){
+        current_value = input_buffer;
+        console.log("Current value " + current_value)
+    }
 }));
 
-equalOperator.addEventListener("click", (e)=>{
-    const operators = "+-*/";
-    let expression = display.textContent.split("");
-    let operator = expression.filter(operator => operators.includes(operator));
-    let numbers = expression.filter(num => !operators.includes(num)).map(num => parseInt(num));
+operators.forEach(operator => operator.addEventListener("click", (e)=>{
+    given_operator = e.target.textContent;
+    console.log("Entered operator " + given_operator)
+}));
 
-    let result = operate(operator, numbers[0], numbers[1]);
+operators.forEach(operator => operator.addEventListener("mouseup", (e)=>{
+    console.log("Mouse up!")
+    previous_value = input_buffer;
+    input_buffer = 0.0;
+    clearDisplay();
+}))
+
+equalOperator.addEventListener("click", (e)=>{
+    console.log("Previous value: " + previous_value, 
+        "Given operator: " + given_operator,
+        "Current value: " + current_value);
+
+    let result = operate(given_operator, previous_value, current_value);
 
     display.textContent = result;
+    resultDisplayed = true;
 });
