@@ -36,16 +36,49 @@ const numberButtons = numbersContainer.querySelectorAll(".digit");
 const operators = document.querySelectorAll(".operators .operator");
 const equalOperator = document.querySelector("#equal");
 let resultDisplayed = false;
-let input_buffer = 0.0;
-let previous_value = 0.0;
-let current_value = 0.0;
-let given_operator = "";
+let input_buffer = "";
+let previous_value = null;
+let given_operator = null;
+let waitingForNewInput = false;
 
 const numberPressed = function (event) {
     return event.target.textContent;
-} 
+}   
+
+function handleDigit(digit){
+    if (waitingForNewInput){
+        input_buffer = digit;
+        waitingForNewInput = false;
+    } else {
+        input_buffer += digit;
+    }
+
+    display.textContent = input_buffer;
+}   
+
+function handleOperator(nextOperator) {
+    let current_value = parseFloat(input_buffer);
+    
+    if(isNaN(current_value)) return;
+    
+    if (previous_value === null){
+        previous_value = current_value;
+    } 
+    else if (given_operator !== null) {
+        previous_value = operate(given_operator, previous_value, current_value);
+        display.textContent = previous_value;
+        input_buffer = previous_value.toString();
+    }
+    
+    given_operator = nextOperator;
+    waitingForNewInput = true;
+}
 
 const clearDisplay = function () {
+    input_buffer = "";
+    previous_value = null;
+    given_operator = null;
+    waitingForNewInput = false;
     display.textContent = "";
     resultDisplayed = false;
 }
@@ -53,35 +86,28 @@ const clearDisplay = function () {
 clear.addEventListener("click", clearDisplay);
 
 numberButtons.forEach(button => button.addEventListener("click", (e) => {
-    display.textContent += numberPressed(e);
-    input_buffer = parseFloat(display.textContent);
-    console.log(input_buffer);
-
-    if (previous_value !== 0.0){
-        current_value = input_buffer;
-        console.log("Current value " + current_value)
-    }
+    handleDigit(e.target.textContent);
 }));
 
 operators.forEach(operator => operator.addEventListener("click", (e)=>{
-    given_operator = e.target.textContent;
-    console.log("Entered operator " + given_operator)
+    handleOperator(e.target.textContent);
 }));
 
-operators.forEach(operator => operator.addEventListener("mouseup", (e)=>{
-    console.log("Mouse up!")
-    previous_value = input_buffer;
-    input_buffer = 0.0;
-    clearDisplay();
-}))
-
 equalOperator.addEventListener("click", (e)=>{
+    let current_value = parseFloat(input_buffer);
+
     console.log("Previous value: " + previous_value, 
         "Given operator: " + given_operator,
         "Current value: " + current_value);
 
+    if (given_operator == null || isNaN(current_value)) return;
+
     let result = operate(given_operator, previous_value, current_value);
 
     display.textContent = result;
+
+    // reset operator so equals does not re-run accidentally
+    given_operator = null;
+    waitingForNewInput = true;
     resultDisplayed = true;
 });
