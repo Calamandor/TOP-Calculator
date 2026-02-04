@@ -49,7 +49,10 @@ const numberPressed = function (event) {
 }   
 
 function handleDigit(digit){
-    if (waitingForNewInput){
+    if (resultDisplayed){
+        input_buffer = digit;
+    }
+    else if (waitingForNewInput){
         input_buffer = digit;
         waitingForNewInput = false;
     } else {
@@ -64,7 +67,8 @@ function handleOperator(nextOperator) {
     
     if(isNaN(current_value)) return;
     
-    if (previous_value === null){
+    if (previous_value === null || resultDisplayed){
+        resultDisplayed = false;
         previous_value = current_value;
     } 
     else if (given_operator !== null) {
